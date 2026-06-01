@@ -1,0 +1,132 @@
+Perfect! Now copy ALL of this code and paste it into that big empty box:Copy everything below this line and paste it into that big box on GitHub:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASL Skool — Learn American Sign Language Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0f0d; --surface: #111a15; --green: #3ddc84;
+      --green-dim: #2ab86a; --cream: #f5f0e8; --muted: #6b8072;
+      --border: rgba(61,220,132,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--cream); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2.5rem; background: rgba(10,15,13,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--green); letter-spacing: -0.02em; }
+    .logo span { color: var(--cream); }
+    .nav-cta { background: var(--green); color: #0a0f0d; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.85rem; padding: 0.55rem 1.4rem; border-radius: 2rem; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--green-dim); }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 7rem 2.5rem 4rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(61,220,132,0.12) 0%, transparent 70%); pointer-events: none; }
+    .hero-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); border: 1px solid var(--border); padding: 0.35rem 0.9rem; border-radius: 2rem; margin-bottom: 2rem; width: fit-content; animation: fadeUp 0.6s ease both; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1.0; letter-spacing: -0.03em; max-width: 900px; animation: fadeUp 0.7s 0.1s ease both; }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero p { max-width: 480px; font-size: 1.15rem; line-height: 1.7; color: #a8bfb2; margin-top: 1.75rem; animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+    .btn-primary { background: var(--green); color: #0a0f0d; font-family: 'Syne', sans-serif; font-weight: 600; padding: 0.9rem 2rem; border-radius: 2rem; border: none; cursor: pointer; font-size: 1rem; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+    .btn-primary:hover { background: var(--green-dim); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--cream); font-family: 'Syne', sans-serif; font-weight: 600; padding: 0.9rem 2rem; border-radius: 2rem; border: 1px solid var(--border); cursor: pointer; font-size: 1rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+    .btn-ghost:hover { border-color: var(--green); transform: translateY(-2px); }
+    .signs-row { display: flex; gap: 1rem; margin-top: 4rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.4s ease both; }
+    .sign-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.1rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .sign-emoji { font-size: 1.8rem; }
+    .sign-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .sign-word { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; color: var(--cream); }
+    .section { padding: 6rem 2.5rem; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; }
+    .section-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.02em; max-width: 600px; line-height: 1.15; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 2rem; transition: border-color 0.3s, transform 0.3s; }
+    .feature-card:hover { border-color: var(--green); transform: translateY(-4px); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1.25rem; }
+    .feature-card h3 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .feature-card p { color: #8aa096; font-size: 0.95rem; line-height: 1.65; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; max-width: 900px; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 2.25rem; }
+    .price-card.featured { border-color: var(--green); background: linear-gradient(135deg, #0f1f17, #111a15); }
+    .price-badge { display: inline-block; background: var(--green); color: #0a0f0d; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 1rem; margin-bottom: 1rem; }
+    .price-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .price-amount { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.8rem; letter-spacing: -0.03em; color: var(--green); }
+    .price-amount span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .price-desc { color: #8aa096; font-size: 0.9rem; margin: 0.75rem 0 1.5rem; line-height: 1.6; }
+    .price-features { list-style: none; margin-bottom: 2rem; }
+    .price-features li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; color: #a8bfb2; padding: 0.4rem 0; }
+    .price-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .cta-banner { margin: 0 2.5rem 6rem; background: linear-gradient(135deg, #0f2018, #0a1a10); border: 1px solid var(--border); border-radius: 1.5rem; padding: 4rem 3rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-banner h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .cta-banner p { color: #8aa096; font-size: 1.05rem; margin-bottom: 2rem; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.85rem; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) { nav { padding: 1rem 1.25rem; } .hero, .section { padding-left: 1.25rem; padding-right: 1.25rem; } .cta-banner { margin: 0 1.25rem 4rem; padding: 2.5rem 1.5rem; } footer { flex-direction: column; gap: 0.5rem; text-align: center; } }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">ASL<span>Skool</span></div>
+  <a href="https://www.skool.com" class="nav-cta" target="_blank">Join the Community</a>
+</nav>
+<section class="hero">
+  <div class="hero-tag">🤟 American Sign Language · Online Community</div>
+  <h1>Sign with <em>confidence.</em><br>Learn together.</h1>
+  <p>A thriving online community where beginners and learners master ASL through live lessons, flashcard practice, and peer support — at their own pace.</p>
+  <div class="hero-actions">
+    <a href="https://www.skool.com" class="btn-primary" target="_blank">Join the Community →</a>
+    <a href="#pricing" class="btn-ghost">See Pricing</a>
+  </div>
+  <div class="signs-row">
+    <div class="sign-card"><span class="sign-emoji">👋</span><div><div class="sign-label">Sign</div><div class="sign-word">Hello</div></div></div>
+    <div class="sign-card"><span class="sign-emoji">🤟</span><div><div class="sign-label">Sign</div><div class="sign-word">I Love You</div></div></div>
+    <div class="sign-card"><span class="sign-emoji">👍</span><div><div class="sign-label">Sign</div><div class="sign-word">Good / Yes</div></div></div>
+    <div class="sign-card"><span class="sign-emoji">🙏</span><div><div class="sign-label">Sign</div><div class="sign-word">Thank You</div></div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-label">Why ASL Skool</div>
+  <h2 class="section-title">Everything you need to actually learn ASL</h2>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">🎬</div><h3>Video Lessons</h3><p>Step-by-step lessons taught by experienced ASL instructors. Learn at your own pace, rewatch anytime.</p></div>
+    <div class="feature-card"><div class="feature-icon">🃏</div><h3>Flashcard Practice</h3><p>Reinforce signs with interactive flashcards. Drill vocabulary until it becomes second nature.</p></div>
+    <div class="feature-card"><div class="feature-icon">🤝</div><h3>Live Community</h3><p>Practice with fellow learners, ask questions, and get feedback in a supportive Skool community.</p></div>
+    <div class="feature-card"><div class="feature-icon">📈</div><h3>Track Progress</h3><p>See how far you've come. Structured curriculum takes you from zero to conversational ASL.</p></div>
+  </div>
+</section>
+<section class="section" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-title">Simple, honest pricing</h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0 <span>/ mo</span></div>
+      <div class="price-desc">Start learning the basics at no cost. Great for curious beginners.</div>
+      <ul class="price-features"><li>Intro lesson series</li><li>Basic flashcard sets</li><li>Community access</li></ul>
+      <a href="https://www.skool.com" class="btn-ghost" style="display:block;text-align:center;" target="_blank">Get Started Free</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-name">Member</div>
+      <div class="price-amount">$27 <span>/ mo</span></div>
+      <div class="price-desc">Full access to all lessons, live sessions, and the complete flashcard library.</div>
+      <ul class="price-features"><li>All video lessons</li><li>Complete flashcard library</li><li>Live Q&amp;A sessions</li><li>Progress tracking</li><li>Community + direct feedback</li></ul>
+      <a href="https://www.skool.com" class="btn-primary" style="display:block;text-align:center;" target="_blank">Join Now →</a>
+    </div>
+  </div>
+</section>
+<div class="cta-banner">
+  <h2>Ready to start signing? 🤟</h2>
+  <p>Join hundreds of students already learning ASL in our community.</p>
+  <a href="https://www.skool.com" class="btn-primary" target="_blank">Join ASL Skool Today →</a>
+</div>
+<footer>
+  <div class="logo" style="font-size:1rem;">ASL<span>Skool</span></div>
+  <div>© 2026 ASL Skool. Built with ❤️ for the Deaf community.</div>
+</footer>
+</body>
+</html>
+```
+
